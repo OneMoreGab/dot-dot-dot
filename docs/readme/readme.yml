@@ -1,0 +1,82 @@
+# readme-kit spec · colours from config/themes.json "indigo-porcelain" (the theme in config/profile.json)
+# and src/ui/index.html: primary = accent indigo #315d93 (logo, buttons), accent = UI --red #b3402f
+name: dot-dot-dot
+kicker: Video studio for one creator · local-first
+glyph: "..."
+tagline: One recording and one script in. Cut, subtitled, branded videos in Chinese and English for every platform out.
+tags: [16:9 + 9:16, zh + en subtitles from your script, covers + post copy, publish queue for 9 platforms, blueprint studio UI]
+colors:
+  primary: "#315d93"
+  accent: "#b3402f"
+
+architecture:
+  title: Your files in, an AI agent decides in JSON, code renders
+  columns:
+    - title: You supply
+      arrow: read by
+      items:
+        - {name: recording.mp4, note: "One take, retakes and all. Never leaves your Mac"}
+        - {name: script.md + voiceover.md, note: "What you wrote, and what you actually said"}
+        - {name: config/profile.json, note: "Your style: fonts, theme, cut rules, sound levels", highlight: true}
+    - title: Judgement
+      arrow: fed to
+      items:
+        - {name: edit.json, note: "Pops, cards, SFX placed by quoting the script, not by seconds", highlight: true}
+        - {name: copy.json, note: "Titles, hooks, hashtags per platform"}
+    - title: Pipeline
+      arrow: writes
+      items:
+        - {name: 1 transcribe · 2 plan, note: "Local Whisper, retakes removed, script aligned"}
+        - {name: 3 cards · 4 assemble, note: "HTML cards to PNG, ffmpeg + libass render", highlight: true}
+        - {name: 5 package · 6 speech, note: "Covers, post copy, a speaking report"}
+    - title: Out
+      items:
+        - {name: 4 videos, note: "16:9 and 9:16, zh and en", highlight: true}
+        - {name: Covers + posts, note: "Every platform's size and text limits"}
+        - {name: Publish queue, note: "Your logged-in browser, stops before the final click"}
+  caption: The studio UI (src/ui/) has no state of its own. It reads and writes the same files the agent and the pipeline use.
+
+flow:
+  title: One video, start to finish
+  steps:
+    - {title: Drop in, text: "Recording in source/, script.md, voiceover.md."}
+    - {title: Transcribe, text: "mlx-whisper on your Mac: every word with a time."}
+    - {title: Plan the cut, text: "Keep the last take, tighten pauses, subtitles from your script."}
+    - {title: Cards, text: "Map, quote, checklist, outro: HTML to PNG, offline."}
+    - {title: Assemble, text: "ffmpeg: two shapes, two languages, music, SFX."}
+    - {title: Package, text: "Covers in every size, post copy within limits."}
+    - {title: Publish, text: "A queue drives your browser; you confirm each post."}
+
+stats:
+  title: What is inside, and what the sample did
+  tiles:
+    - {value: "8", label: "pipeline steps in src/steps/"}
+    - {value: "9", label: "platform adapters in src/publish/adapters/"}
+    - {value: "9", label: "colour themes in config/themes.json"}
+    - {value: "17", label: "OFL fonts in assets/fonts/fonts.json"}
+  bars_title: "Sample project 2026-09-15-tangping: what the edit plan placed (work/plan.json)"
+  bars:
+    - {label: "Cuts (retakes, pauses)", value: 10, highlight: true}
+    - {label: "Keyword pops", value: 8}
+    - {label: "Picture-in-picture cards", value: 3}
+    - {label: "Sound effects", value: 1}
+  source: "Counted from the repo, 2026-12-05. Source 148.7 s became 131.9 s after the cuts (source_duration, out_duration in plan.json)."
+
+terminal:
+  title: Fresh clone, render the sample's cards, open the studio
+  lines:
+    - "$ node src/steps/3-render-cards.js projects/2026-09-15-tangping"
+    - " card …/projects/2026-09-15-tangping/work/cards/quote.zh.png"
+    - " card …/projects/2026-09-15-tangping/work/cards/quote.en.png"
+    - " card …/projects/2026-09-15-tangping/work/cards/hormuz.zh.png"
+    - " card …/projects/2026-09-15-tangping/work/cards/hormuz.en.png"
+    - " card …/projects/2026-09-15-tangping/work/cards/checklist.zh.png"
+    - " card …/projects/2026-09-15-tangping/work/cards/checklist.en.png"
+    - " card outro.16x9.zh.png"
+    - " card outro.16x9.en.png"
+    - " card outro.9x16.zh.png"
+    - " card outro.9x16.en.png"
+    - "TODO: script asked for the《差不多先生》BGM — copyrighted, not bundled; drop a licensed track in assets/music/ …"
+    - "OK: cards -> …/projects/2026-09-15-tangping/work/cards"
+    - "$ python3 src/ui/server.py"
+    - "dot-dot-dot studio → http://localhost:7777  (root …/dot-dot-dot)"
